@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Organizer — Умный сортировщик файлов</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!-- Сине-бирюзовая шапка с вкладками -->
+    <header class="app-header">
+        <div class="header-content">
+            <h1>AI Organizer Дашборд</h1>
+            <nav class="nav-tabs">
+                <button class="tab-btn active" data-tab="scanner">Сканер</button>
+                <button class="tab-btn" data-tab="history">История откатов</button>
+                <button class="tab-btn" data-tab="logs">Логи</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <!-- Вкладка: Сканер -->
+        <section id="scanner" class="tab-content active">
+            <!-- Форма ввода пути к папке, чекбокс и кнопка Сканировать -->
+            <div class="card">
+                <div class="control-panel">
+                    <div class="input-group">
+                        <label for="targetDir">Путь к папке</label>
+                        <input type="text" id="targetDir" value="C:\Users\ABAKAL\Downloads" placeholder="Введите путь к папке...">
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="applyRenames" checked>
+                        <label for="applyRenames">Переименовать файлы</label>
+                    </div>
+                    <button id="scanBtn" class="btn btn-primary">Сканировать</button>
+                </div>
+            </div>
+
+            <!-- Блок KPI-карточек -->
+            <div class="kpi-grid">
+                <div class="card kpi-card">
+                    <span class="kpi-label">Всего файлов</span>
+                    <span id="kpiTotalFiles" class="kpi-value">0</span>
+                </div>
+                <div class="card kpi-card">
+                    <span class="kpi-label">Размер МБ</span>
+                    <span id="kpiTotalSize" class="kpi-value">0.0</span>
+                </div>
+                <div class="card kpi-card">
+                    <span class="kpi-label">Токены ИИ</span>
+                    <span id="kpiTokens" class="kpi-value">0</span>
+                </div>
+            </div>
+
+            <!-- Блок диаграммы по папкам -->
+            <div class="card">
+                <h3>Распределение по папкам</h3>
+                <div id="chartContainer" class="chart-container">
+                    Данные диаграммы появятся после сканирования
+                </div>
+            </div>
+
+            <!-- Таблица файлов с фильтром, выбором папки, обоснованием ИИ и кнопкой Применить сортировку -->
+            <div class="card table-section">
+                <div class="table-header-controls">
+                    <h3>План сортировки</h3>
+                    <div class="input-group" style="min-width: 200px; flex: 0 0 250px;">
+                        <input type="text" id="tableFilter" placeholder="Фильтр файлов...">
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table id="planTable">
+                        <thead>
+                            <tr>
+                                <th>Файл</th>
+                                <th>Целевая папка</th>
+                                <th>Новое имя</th>
+                                <th>Обоснование ИИ</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="4" class="text-center">Нет данных. Запустите сканирование.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="action-footer">
+                    <button id="executeBtn" class="btn btn-success" disabled>Применить сортировку</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Вкладка: История откатов -->
+        <section id="history" class="tab-content">
+            <div class="card">
+                <h3>История откатов и операций</h3>
+                <p class="text-muted" style="margin-top: 0.5rem; margin-bottom: 1rem;">Список сохраненных планов и точек восстановления.</p>
+                <div class="table-responsive">
+                    <table id="historyTable">
+                        <thead>
+                            <tr>
+                                <th>Файл плана / отката</th>
+                                <th>Тип</th>
+                                <th>Действие</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="3" class="text-center">Загрузка истории...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Вкладка: Логи -->
+        <section id="logs" class="tab-content">
+            <div class="card">
+                <h3>Системные логи</h3>
+                <div id="logsContainer" class="logs-container">
+                    Логи пока пусты...
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Уведомления -->
+    <div id="notification" class="notification hidden"></div>
+
+    <!-- Подключение app.js внизу -->
+    <script src="/static/app.js"></script>
+</body>
+</html>

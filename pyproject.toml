@@ -1,0 +1,53 @@
+[tool.poetry]
+name = "ai-organizer"
+version = "0.1.0"
+description = ""
+authors = ["ddubokk <ddubokk@gmail.com>"]
+readme = "README.md"
+packages = [{ include = "ai_organizer", from = "src" }]
+
+[tool.poetry.scripts]
+ai-organizer = "ai_organizer.cli:main"
+ai-organizer-web = "ai_organizer.web:run"
+
+[tool.poetry.dependencies]
+python = ">=3.11,<3.14"
+google-genai = { version = "^3.12.0", python = ">=3.11,<3.14" }
+python-dotenv = "^1.2.4"
+pypdf = "^7.4.2"
+python-docx = "^1.2.0"
+openpyxl = "^3.1.5"
+python-pptx = "^1.0.2"
+pydantic = "^2.14.4"
+rich = "^15.0.0"
+watchdog = { version = "^7.1.1", python = ">=3.11,<3.14" }
+fastapi = "^0.115.0"
+uvicorn = "^0.30.0"
+jinja2 = "^3.1.6"
+httpx = "^0.27.0"
+
+[tool.poetry.group.dev.dependencies]
+isort = "^5.13.0"
+black = { version = "^24.3.0", python = ">=3.11,<3.14" }
+flake8 = { version = "^7.0.0", python = ">=3.11,<3.14" }
+mypy = "^1.8.0"
+pytest = "^8.0.0"
+pytest-cov = "^4.1.0"
+types-openpyxl = "^3.1.5"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+
+
+[tool.black]
+line-length = 119
+
+[tool.isort]
+profile = "black"
+line_length = 119
+
